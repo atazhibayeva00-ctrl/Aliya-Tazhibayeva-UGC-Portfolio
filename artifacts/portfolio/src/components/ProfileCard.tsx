@@ -46,7 +46,6 @@ export default function ProfileCard() {
           <p className="profile-hint">Four sides of Aliya · Scroll to switch ↓</p>
           <div className="profile-chapter-heading">
             <span className="profile-count">{String(index + 1).padStart(2, "0")}<small> / 04</small></span>
-            <strong key={character.name}>{character.name}</strong>
           </div>
           <div className="profile-progress" aria-hidden="true">
             {CHARACTERS.map((c, i) => <span key={c.name} className={i <= index ? "filled" : ""} />)}
