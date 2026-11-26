@@ -4,8 +4,8 @@ export const modules: ModuleMap = {
   "./components/mockups/aliya-pitch/Current.tsx": () => import("../components/mockups/aliya-pitch/Current.tsx"),
   "./components/mockups/aliya-pitch/Redesign.tsx": () => import("../components/mockups/aliya-pitch/Redesign.tsx"),
   "./components/mockups/templates/ArchedSignaturePortfolio-ovp9wd/EditorialHome.tsx": () => import("../components/mockups/templates/ArchedSignaturePortfolio-ovp9wd/EditorialHome.tsx"),
-  "./components/mockups/templates/NorthernSilencePortfolio-iGDoio/MaraStudio.tsx": () => import("../components/mockups/templates/NorthernSilencePortfolio-iGDoio/MaraStudio.tsx"),
   "./components/mockups/templates/DarkFintechPhotographyPortfolio-TCk8e3/App.tsx": () => import("../components/mockups/templates/DarkFintechPhotographyPortfolio-TCk8e3/App.tsx"),
+  "./components/mockups/templates/NorthernSilencePortfolio-iGDoio/MaraStudio.tsx": () => import("../components/mockups/templates/NorthernSilencePortfolio-iGDoio/MaraStudio.tsx"),
   "./components/mockups/templates/OrangePortraitEventPoster-V8qnym/DeepOrangePoster.tsx": () => import("../components/mockups/templates/OrangePortraitEventPoster-V8qnym/DeepOrangePoster.tsx"),
   "./components/mockups/templates/OrangePortraitEventPoster-tVI5IB/DeepOrangePoster.tsx": () => import("../components/mockups/templates/OrangePortraitEventPoster-tVI5IB/DeepOrangePoster.tsx")
 };
