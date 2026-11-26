@@ -1,0 +1,18 @@
+kind = "web"
+previewPath = "/"
+title = "Aliya Tazhibayeva – UGC Portfolio"
+version = "1.0.0"
+id = "artifacts/portfolio"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21113
+
+[services.development]
+run = "pnpm --filter @workspace/portfolio run dev"
+
+[services.env]
+PORT = "21113"
+BASE_PATH = "/"

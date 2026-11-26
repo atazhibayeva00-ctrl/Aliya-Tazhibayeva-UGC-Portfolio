@@ -1,45 +1,18 @@
-# [Project name]
+# Aliya Tazhibayeva – UGC Portfolio
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A single-page portfolio for Aliya Tazhibayeva (San Francisco UGC creator, @its_aliya_kz on Instagram and TikTok) to win paid brand collaborations.
 
 ## Run & Operate
-
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
-
-## Stack
-
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- `pnpm --filter @workspace/portfolio run dev` – dev server (uses PORT and BASE_PATH from the artifact)
+- `pnpm --filter @workspace/portfolio run build` – static build to `artifacts/portfolio/dist`
 
 ## Where things live
+- `artifacts/portfolio/src/content.ts` – all personal content: email, social links, profile cards, video categories and clips
+- `artifacts/portfolio/public/videos/` – H.264 MP4s plus JPG posters; `public/photos/` – cropped card photos
+- `src/components/` – GildedLotusPreloader (skippable ~6s opening), ProfileCard (tap to switch), VideoCard (hover/click playback)
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
-
-## Architecture decisions
-
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
-
-## Product
-
-_Describe the high-level user-facing capabilities of this app once they exist._
-
-## User preferences
-
-_Populate as you build — explicit user instructions worth remembering across sessions._
-
-## Gotchas
-
-_Populate as you build — sharp edges, "always run X before Y" rules._
-
-## Pointers
-
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+## Product notes
+- Beauty has 2 supplied videos (unedited, labelled "Concept video · Not sponsored"); Fashion, Lifestyle and Tech show coming-soon states.
+- To add a video: drop the MP4 and poster in `public/videos/` and add a clip to its category in `content.ts`.
+- To enable the email button: set `CREATOR.email` in `content.ts`. Until then the page says "Email coming soon" and the contact button opens Instagram.
+- No brand-partners section, no invented testimonials or results.
