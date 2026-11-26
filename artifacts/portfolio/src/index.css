@@ -108,4 +108,45 @@ h1 em{color:var(--rose)}
   .pitch-redesign .pitch-footer{max-width:28ch;line-height:1.8}
 }
 @media(prefers-reduced-motion:reduce){.pitch-redesign .pitch-action{transition:none}}
+/* Four photos are discoverable through normal scrolling, not a hidden next action. */
+.hero{display:block;padding:48px 0 30px}
+.hero-copy{max-width:850px}
+.hero .lede{max-width:42em}
+.profile-story{display:grid;grid-template-columns:1fr 1fr;gap:48px;position:relative;border-top:1px solid var(--ink);padding:24px 0 12px}
+.profile-sticky{position:sticky;top:24px;align-self:start;display:grid;justify-items:center}
+.profile-hint{font:500 .62rem/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:0 0 18px;color:#705326}
+.profile-story .csc-card{width:min(100%,330px);transform:none;cursor:default}
+.profile-story .csc-card:hover{transform:none}
+.profile-story .csc-portrait img{position:absolute;inset:0;transition:opacity .4s ease;transform:none}
+.profile-story .csc-portrait img.photo-active{opacity:1}
+.profile-story .csc-portrait img.photo-hidden{opacity:0}
+.profile-tabs{display:flex;gap:10px;margin-top:18px}
+.profile-tabs button{display:grid;justify-items:center;gap:5px;background:transparent;border:0;border-bottom:2px solid transparent;padding:5px 3px;cursor:pointer;color:var(--ink);font:500 .56rem var(--mono)}
+.profile-tabs button img{width:44px;height:48px;border-radius:8px;object-fit:cover;opacity:.55}
+.profile-tabs button[aria-pressed=true]{border-color:var(--gold)}
+.profile-tabs button[aria-pressed=true] img{opacity:1}
+.profile-tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.profile-step{min-height:190px;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid #241d1f30;padding:20px 0;opacity:.5;transition:opacity .3s}
+.profile-step.current{opacity:1}
+.profile-step-number{font:.6rem var(--mono);letter-spacing:.16em;color:#705326}
+.profile-step h3{font:400 2rem var(--serif);margin:4px 0}
+.profile-step p{max-width:28em;margin:0;font-size:.95rem}
+.about{padding:36px 0}
+.cat{margin-bottom:32px}
+.clips{grid-template-columns:repeat(2,minmax(0,320px));justify-content:center}
+@media(max-width:680px){
+  .profile-story{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
+  .profile-sticky{top:20px}
+  .profile-story .csc-copy{grid-template-columns:1fr;gap:6px;padding-bottom:10px}
+  .profile-story .csc-copy small{font-size:.75rem}
+  .profile-hint{font-size:.5rem}
+  .profile-step{min-height:170px}
+  .profile-step h3{font-size:1.45rem}
+  .profile-step p{font-size:.8rem;line-height:1.6}
+  .profile-tabs{gap:3px;width:100%;justify-content:space-between}
+  .profile-tabs button{font-size:.44rem;padding:3px 1px}
+  .profile-tabs button img{width:30px;height:36px}
+  .hero{padding:32px 0 24px}
+  .clips{gap:14px}
+}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}.csc-card{transform:none}}

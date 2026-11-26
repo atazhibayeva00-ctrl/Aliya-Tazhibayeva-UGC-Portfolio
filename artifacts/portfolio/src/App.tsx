@@ -39,8 +39,9 @@ export default function App() {
               <a className="btn" href="#work">Watch my work</a>
             </div>
           </div>
-          <div className="hero-card"><ProfileCard /></div>
         </section>
+
+        <ProfileCard />
 
         <section className="about" id="about">
           <h2 className="section-title">About me</h2>
