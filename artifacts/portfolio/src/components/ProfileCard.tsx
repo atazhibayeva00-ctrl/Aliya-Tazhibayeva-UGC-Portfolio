@@ -42,7 +42,16 @@ export default function ProfileCard() {
   return (
     <section className="profile-story" aria-label="Meet Aliya in four photos">
       <div className="profile-sticky">
-        <p className="profile-hint">Meet Aliya · Scroll to explore ↓</p>
+        <div className="profile-chapter">
+          <p className="profile-hint">Four sides of Aliya · Scroll to switch ↓</p>
+          <div className="profile-chapter-heading">
+            <span className="profile-count">{String(index + 1).padStart(2, "0")}<small> / 04</small></span>
+            <strong key={character.name}>{character.name}</strong>
+          </div>
+          <div className="profile-progress" aria-hidden="true">
+            {CHARACTERS.map((c, i) => <span key={c.name} className={i <= index ? "filled" : ""} />)}
+          </div>
+        </div>
         <div className="csc-card" style={{ "--accent": character.accent } as CSSProperties}>
           <span className="csc-index">{String(index + 1).padStart(2, "0")} / 04</span>
           <span className="csc-portrait">
