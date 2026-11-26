@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "Y0SLMH13j1Dj2rVkSxH-G"
+uri = "file://ugc-portfolio-content-plan.html"
+type = "html"
+title = "UGC Portfolio – Content Plan"
+description = "Draft copy, page structure, profile-card content, sample plan, and the assets I need from you."
+logical_id = "433a8193-0124-463b-bbf0-5e57caca1e80"
+content_hash = "sha256:15ab825a06d75b7935c45aad992f54af751b08f89ed7446ffe13285aacdc36fc"
+size = 7871
+mtime_ms = 1795670031492
+storage_uri = "gcs://replit-rams-assets-worf/rams/assets/conversation:192fe685-a36e-4bc2-ae42-8525d30e6b96/433a8193-0124-463b-bbf0-5e57caca1e80/895a9424-595d-4da0-abb7-1458013d0279"
+storage_version_token = "1795670031985882"
+content_type = "text/html"
