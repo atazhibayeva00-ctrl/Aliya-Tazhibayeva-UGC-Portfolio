@@ -216,3 +216,12 @@ h1 em{color:var(--rose)}
   .profile-step p{font-size:1rem}
   .profile-count{font-size:2.4rem}
 }
+
+.tags{align-items:center;gap:10px}
+.tags span{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-color:color-mix(in srgb,var(--tag-accent) 48%,transparent);background:color-mix(in srgb,var(--tag-accent) 12%,#fffaf6);box-shadow:0 2px 8px rgba(36,29,31,.045);letter-spacing:.08em}
+.tags span::before{width:6px;height:6px;border-radius:50%;background:var(--tag-accent);content:"";flex:0 0 auto}
+.tag-beauty{--tag-accent:var(--rose)}
+.tag-fashion{--tag-accent:var(--gold)}
+.tag-lifestyle{--tag-accent:#718c7b}
+.tag-tech{--tag-accent:#77879b}
+@media(max-width:680px){.tags{gap:8px}.tags span{padding:6px 12px}}
