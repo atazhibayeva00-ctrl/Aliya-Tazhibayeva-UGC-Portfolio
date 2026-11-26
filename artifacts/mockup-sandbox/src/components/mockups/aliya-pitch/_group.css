@@ -1,0 +1,67 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  --pitch-paper: #e7ddd6;
+  --pitch-ink: #241d1f;
+  --pitch-gold: #b98f1f;
+  --pitch-rose: #c95f7a;
+  --pitch-serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --pitch-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--pitch-paper);
+  color: var(--pitch-ink);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.6;
+}
+
+.pitch-preview {
+  width: 100%;
+  padding: 24px;
+}
+
+.pitch {
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto;
+  padding: clamp(36px, 7vw, 84px) clamp(22px, 5vw, 60px);
+  border-radius: 32px;
+  background: #1d181b;
+  color: #f3dd8e;
+  text-align: center;
+}
+
+.pitch::before {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgb(207 165 46 / 45%);
+  border-radius: 22px;
+  content: "";
+  pointer-events: none;
+}
+
+.pitch h2 {
+  max-width: 16em;
+  margin: 0 auto 18px;
+  font: 400 clamp(1.9rem, 4.6vw, 3.6rem) / 1.05 var(--pitch-serif);
+}
+
+.pitch p {
+  max-width: 34em;
+  margin: 0 auto;
+  color: #e6dbd5;
+  opacity: 0.85;
+}

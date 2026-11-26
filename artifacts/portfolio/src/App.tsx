@@ -47,7 +47,7 @@ export default function App() {
           <div className="about-grid">
             <p className="about-lead">Hi, I'm Aliya.</p>
             <div>
-              <p>I create short, honest videos that show how products fit into real life: the skincare I actually reach for, the outfit that works on a busy day, and the apps that quietly make everything easier.</p>
+              <p className="about-feature-copy">I create short, honest videos that show how products fit into real life: the skincare I actually reach for, the outfit that works on a busy day, and the apps that quietly make everything easier.</p>
               <p>I'm based in {CREATOR.city} and I care about clear demos, natural delivery, and content that gives viewers a reason to try the product.</p>
               <p className="about-note">Style and smarter everyday living, from beauty and fashion to the tech that earns its place.</p>
             </div>
@@ -72,9 +72,16 @@ export default function App() {
           ))}
         </section>
 
-        <section className="pitch">
-          <h2>Let's make something people actually watch.</h2>
-          <p>If your product belongs in someone's routine, I'd love to show it that way. I'm open to collaborations in beauty, fashion, lifestyle, and tech.</p>
+        <section className="pitch pitch-redesign">
+          <p className="pitch-label">Creative partnerships · {CREATOR.city}</p>
+          <div className="pitch-layout">
+            <h2>Let's make something people actually watch.</h2>
+            <div className="pitch-aside">
+              <p>If your product belongs in someone's routine, I'd love to show it that way. I'm open to collaborations in beauty, fashion, lifestyle, and tech.</p>
+              <a className="pitch-action" href="#contact">Start a conversation <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <p className="pitch-footer">Beauty · Fashion · Lifestyle · Tech</p>
         </section>
 
         <section className="contact" id="contact">
