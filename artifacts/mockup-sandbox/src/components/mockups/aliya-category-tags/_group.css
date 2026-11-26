@@ -1,0 +1,88 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  --tag-paper: #e7ddd6;
+  --tag-ink: #241d1f;
+  --tag-rose: #c95f7a;
+  --tag-gold: #b98f1f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--tag-paper);
+  color: var(--tag-ink);
+  font-family: "Playfair Display", Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.category-stage {
+  display: grid;
+  min-height: 420px;
+  place-items: center;
+  padding: clamp(28px, 5vw, 56px);
+  background:
+    radial-gradient(circle at 12% 20%, #f4e9e3, transparent 44%),
+    linear-gradient(145deg, #e7ddd6, #ded0c8);
+}
+
+.category-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.category-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 15px;
+  border: 1px solid color-mix(in srgb, var(--tag-accent) 48%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tag-accent) 12%, #fffaf6);
+  box-shadow: 0 2px 8px rgb(36 29 31 / 4.5%);
+  color: var(--tag-ink);
+  font: 500 0.76rem var(--tag-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.category-tag::before {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--tag-accent);
+  content: "";
+}
+
+.tag-beauty {
+  --tag-accent: #c95f7a;
+}
+
+.tag-fashion {
+  --tag-accent: #b98f1f;
+}
+
+.tag-lifestyle {
+  --tag-accent: #718c7b;
+}
+
+.tag-tech {
+  --tag-accent: #77879b;
+}
+
+:root {
+  --tag-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}

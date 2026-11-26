@@ -177,7 +177,7 @@ h1 em{color:var(--rose)}
 .lede{font-size:1.22rem}
 .tags span{font-size:.76rem}
 .btn{font-size:.8rem}
-.about-grid .about-lead{font:italic 500 clamp(3.5rem,6.2vw,5rem)/1.08 var(--serif);letter-spacing:-.045em;margin:0 0 24px}
+.about-grid .about-lead{font:italic 500 clamp(2.6rem,4.5vw,3.6rem)/1.05 var(--serif);letter-spacing:-.045em;margin:0 0 24px}
 .about-grid p{font-size:1.22rem}
 .about-grid .about-feature-copy{font-size:clamp(1.32rem,1.7vw,1.48rem)}
 .about-note{font-size:1.45rem!important}
@@ -208,7 +208,7 @@ h1 em{color:var(--rose)}
 .profile-story .csc-copy small{font-size:.95rem}
 
 @media(max-width:680px){
-  .about-grid .about-lead{font-size:clamp(3rem,12vw,4rem);line-height:1.12}
+  .about-grid .about-lead{font-size:clamp(2.35rem,9vw,3rem);line-height:1.08}
   .profile-hint{font-size:.6rem}
   .profile-chapter .profile-hint{font-size:.56rem}
   .profile-tabs button{font-size:.54rem}
