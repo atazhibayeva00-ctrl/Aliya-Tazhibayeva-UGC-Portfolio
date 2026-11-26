@@ -171,3 +171,47 @@ h1 em{color:var(--rose)}
   .clips{gap:14px}
 }
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}.csc-card{transform:none}}
+
+/* Larger supporting type; display titles keep their existing scale. */
+.nav nav,.eyebrow{font-size:.8rem}
+.lede{font-size:1.22rem}
+.tags span{font-size:.76rem}
+.btn{font-size:.8rem}
+.about-lead{font-size:clamp(2.75rem,5.2vw,4.6rem)}
+.about-grid p{font-size:1.22rem}
+.about-grid .about-feature-copy{font-size:clamp(1.32rem,1.7vw,1.48rem)}
+.about-note{font-size:1.45rem!important}
+.work-intro{font-size:1.08rem}
+.cat-head p{font-size:1.18rem}
+.soon{font-size:.78rem}
+.vc-sound{font-size:.68rem}
+.vc-label{font-size:.66rem}
+.vc-note{font-size:.8rem}
+.pitch-redesign .pitch-label{font-size:.74rem}
+.pitch-redesign .pitch-aside p{font-size:clamp(1.08rem,1.35vw,1.2rem)}
+.pitch-redesign .pitch-action{font-size:.76rem}
+.pitch-redesign .pitch-footer{font-size:.64rem}
+.contact-label{font-size:.76rem}
+.contact-link{font-size:clamp(1.4rem,2.8vw,2.05rem)}
+.contact-soon{font-size:1.35rem}
+.foot{font-size:.72rem}
+.csc-index{font-size:.62rem}
+.csc-copy small{font-size:.95rem}
+.csc-action{font-size:.66rem}
+.profile-hint{font-size:.72rem}
+.profile-chapter .profile-hint{font-size:.68rem}
+.profile-count{font-size:3rem}
+.profile-count small{font-size:.74rem}
+.profile-tabs button{font-size:.62rem}
+.profile-step-number{font-size:.68rem}
+.profile-step p{font-size:1.08rem}
+.profile-story .csc-copy small{font-size:.95rem}
+
+@media(max-width:680px){
+  .profile-hint{font-size:.6rem}
+  .profile-chapter .profile-hint{font-size:.56rem}
+  .profile-tabs button{font-size:.54rem}
+  .profile-step-number{font-size:.64rem}
+  .profile-step p{font-size:1rem}
+  .profile-count{font-size:2.4rem}
+}
