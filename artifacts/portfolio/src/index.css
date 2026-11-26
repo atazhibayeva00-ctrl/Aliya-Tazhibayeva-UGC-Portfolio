@@ -225,3 +225,54 @@ h1 em{color:var(--rose)}
 .tag-lifestyle{--tag-accent:#718c7b}
 .tag-tech{--tag-accent:#77879b}
 @media(max-width:680px){.tags{gap:8px}.tags span{padding:6px 12px}}
+
+.profile-story.profile-story-single{grid-template-columns:minmax(280px,.8fr) minmax(0,1fr);align-items:center}
+.profile-story-single .profile-sticky{position:relative;top:auto}
+.profile-story-single .profile-chapter-heading strong{font:500 1.3rem/1.1 var(--serif)}
+.profile-story-single .csc-card{margin:0;cursor:default;transform:none}
+.profile-story-single .csc-portrait img{position:absolute;inset:0}
+.profile-story-single .profile-step{min-height:250px;opacity:1}
+.profile-story-single .profile-step.current{background:#fbf6f380}
+
+.category-showcase{position:relative;display:flex;min-height:465px;flex-direction:column;justify-content:space-between;overflow:visible;margin:clamp(26px,5vw,56px) 0;padding:16px 0 8px;background:transparent}
+.category-showcase::before{display:none}
+.cf-heading,.cf-stage,.cf-bottom{position:relative;z-index:1}
+.cf-heading{display:flex;align-items:end;justify-content:space-between;gap:20px}
+.cf-kicker{margin:0 0 4px;color:var(--rose);font:500 .56rem/1.2 var(--mono);letter-spacing:.18em;text-transform:uppercase}
+.cf-title{margin:0;font:500 clamp(1.7rem,3vw,2rem)/1 var(--serif);letter-spacing:-.045em}
+.cf-location{margin:0 0 2px;color:#776b69;font:.62rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.cf-stage{position:relative;height:clamp(285px,32vw,340px);margin:1px -12px 0;overflow:hidden;perspective:clamp(460px,61vw,780px);touch-action:pan-y;outline:none;--cf-pitch:clamp(155px,23vw,273px)}
+.cf-stage:focus-visible{outline:1px solid var(--rose);outline-offset:4px}
+.cf-card{position:absolute;top:50%;left:50%;width:clamp(148px,22vw,260px);aspect-ratio:1;padding:0;overflow:hidden;border:0;border-radius:20px;background:#d1bfba;box-shadow:0 16px 36px rgba(64,42,41,.2),0 3px 8px rgba(64,42,41,.1);cursor:pointer;transform-style:preserve-3d;transition:transform 480ms cubic-bezier(.2,.72,.2,1),opacity 380ms ease;will-change:transform,opacity}
+.cf-card img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.cf-card::after{position:absolute;inset:45% 0 0;pointer-events:none;background:linear-gradient(transparent,rgba(28,20,22,.66));content:""}
+.cf-flag{position:absolute;z-index:1;right:0;bottom:19px;left:0;padding:8px 18px 8px 12px;clip-path:polygon(0 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,0 100%);color:#fff8f1;font:500 .57rem/1.25 var(--mono);letter-spacing:.1em;text-transform:uppercase;text-shadow:0 1px 5px rgba(0,0,0,.18)}
+.cf-card[data-category=beauty] .cf-flag{background:#a95466}
+.cf-card[data-category=fashion] .cf-flag{background:#967216}
+.cf-card[data-category=lifestyle] .cf-flag{background:#607b68}
+.cf-card[data-category=tech] .cf-flag{background:#61748d}
+.cf-bottom{position:relative;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto;justify-items:center;gap:5px;min-height:62px;padding-top:8px}
+.cf-caption{margin:0;color:#665856;font-size:.82rem;font-style:italic;line-height:1.25;text-align:center}
+.cf-pagination{display:flex;align-items:center;gap:6px}
+.cf-dot{display:grid;width:18px;height:22px;place-items:center;padding:0;border:0;background:transparent;color:var(--ink);cursor:pointer;opacity:.3}
+.cf-dot span{width:7px;height:7px;border-radius:50%;background:currentColor;transition:transform 180ms ease}
+.cf-dot[aria-current=true]{color:var(--rose);opacity:1}
+.cf-dot[aria-current=true] span{transform:scale(1.3)}
+.cf-controls{position:absolute;right:0;bottom:5px;display:flex;justify-content:flex-end;gap:7px}
+.cf-arrow{display:grid;width:34px;height:34px;place-items:center;border:1px solid rgba(91,67,66,.34);border-radius:50%;background:rgba(255,248,241,.28);color:var(--ink);cursor:pointer;font:18px/1 Georgia,serif;transition:background 160ms ease,color 160ms ease,transform 160ms ease}
+.cf-arrow:hover{transform:translateY(-1px);background:var(--ink);color:#f8eee7}
+.cf-arrow:focus-visible,.cf-dot:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media(max-width:680px){
+  .profile-story.profile-story-single{grid-template-columns:1fr;gap:16px}
+  .profile-story-single .profile-step{min-height:160px}
+  .profile-story-single .profile-count{font-size:2.2rem}
+  .category-showcase{min-height:410px;padding:16px 0 8px}
+  .cf-location{display:none}
+  .cf-heading{align-items:start}
+  .cf-stage{height:clamp(235px,68vw,270px);margin:0 -20px;perspective:460px;--cf-pitch:clamp(138px,44vw,178px)}
+  .cf-card{width:clamp(132px,42vw,170px)}
+  .cf-flag{padding:7px 16px 7px 9px;font-size:.48rem;letter-spacing:.045em}
+  .cf-bottom{min-height:68px;padding-inline:50px}
+  .cf-controls{right:0;bottom:3px}
+}
+@media(prefers-reduced-motion:reduce){.cf-card,.cf-arrow{transition:none}}

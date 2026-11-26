@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import GildedLotusPreloader from "./components/GildedLotusPreloader";
 import ProfileCard from "./components/ProfileCard";
+import CategoryCoverflow from "./components/CategoryCoverflow";
 import VideoCard from "./components/VideoCard";
 import { CATEGORIES, CREATOR } from "./content";
 
@@ -47,6 +48,7 @@ export default function App() {
         </section>
 
         <ProfileCard />
+        <CategoryCoverflow />
 
         <section className="about" id="about">
           <h2 className="section-title">About me</h2>
