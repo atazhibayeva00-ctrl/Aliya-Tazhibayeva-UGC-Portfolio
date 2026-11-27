@@ -249,7 +249,7 @@ h1 em{color:var(--rose)}
 .cf-arrow{display:grid;width:34px;height:34px;place-items:center;border:1px solid rgba(91,67,66,.34);border-radius:50%;background:rgba(255,248,241,.28);color:var(--ink);cursor:pointer;font:18px/1 Georgia,serif;transition:background 160ms ease,color 160ms ease,transform 160ms ease}
 .cf-arrow:hover{transform:translateY(-1px);background:var(--ink);color:#f8eee7}
 .cf-arrow:focus-visible,.cf-dot:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.about-portrait{width:min(100%,340px);margin:clamp(28px,5vw,56px) auto 0;cursor:default;transform:none}
+.about-portrait{width:min(100%,340px);margin:clamp(28px,5vw,40px) 0 0;cursor:default;transform:none}
 .about-portrait:hover{transform:none}
 .about-portrait .csc-portrait img{transition:none;transform:none}
 .about-portrait .csc-copy{grid-template-columns:1fr;gap:0}

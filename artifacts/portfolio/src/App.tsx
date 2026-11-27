@@ -44,14 +44,16 @@ export default function App() {
         <section className="about" id="about">
           <h2 className="section-title">About me</h2>
           <div className="about-grid">
-            <p className="about-lead">Hi, I'm Aliya.</p>
+            <div className="about-intro-column">
+              <p className="about-lead">Hi, I'm Aliya.</p>
+              <ProfileCard />
+            </div>
             <div>
               <p className="about-feature-copy">I create short, honest videos that show how products fit into real life: the skincare I actually reach for, the outfit that works on a busy day, and the apps that quietly make everything easier.</p>
               <p>I'm based in {CREATOR.city} and I care about clear demos, natural delivery, and content that gives viewers a reason to try the product.</p>
               <p className="about-note">Style and smarter everyday living, from beauty and fashion to the tech that earns its place.</p>
             </div>
           </div>
-          <ProfileCard />
         </section>
 
         <section className="work" id="work">
