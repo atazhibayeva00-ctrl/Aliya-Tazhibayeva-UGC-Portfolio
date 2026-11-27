@@ -11,7 +11,6 @@ export default function ProfileCard() {
         <img alt="Aliya outdoors in dappled light" src={glowPhoto} />
         <i aria-hidden="true" />
       </span>
-      <figcaption className="csc-copy"><b>Beauty, up close</b></figcaption>
     </figure>
   );
 }
