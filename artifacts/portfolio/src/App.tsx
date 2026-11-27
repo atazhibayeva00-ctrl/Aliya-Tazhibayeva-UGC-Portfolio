@@ -60,7 +60,7 @@ export default function App() {
           <h2 className="section-title">Work</h2>
           <p className="work-intro">Hover over a video on desktop, or tap on your phone, to watch it play. Sample videos are self-initiated and not sponsored.</p>
           {CATEGORIES.map((cat) => (
-            <div className="cat" key={cat.id}>
+            <div className="cat" id={`work-${cat.id}`} key={cat.id}>
               <div className="cat-head">
                 <h3>{cat.name}</h3>
                 <p>{cat.blurb}</p>

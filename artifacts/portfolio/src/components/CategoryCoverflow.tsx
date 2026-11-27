@@ -1,112 +1,244 @@
-import { useRef, useState } from "react";
-import { CATEGORIES } from "../content";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type KeyboardEvent } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { CATEGORIES, type Category } from "../content";
+
+gsap.registerPlugin(ScrollTrigger);
+
+type Direction = -1 | 1;
+
+const SCROLL_PER_STEP = 0.46;
+const CATEGORY_ACCENTS: Record<Category["id"], string> = {
+  beauty: "#a95466",
+  fashion: "#967216",
+  lifestyle: "#607b68",
+  tech: "#61748d",
+};
 
 export default function CategoryCoverflow() {
   const [active, setActive] = useState(0);
-  const dragStart = useRef<number | null>(null);
-  const suppressClick = useRef(false);
-  const step = (direction: number) => setActive((current) => (current + direction + CATEGORIES.length) % CATEGORIES.length);
-  const select = (index: number) => setActive(index);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<ScrollTrigger | null>(null);
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  const indexRef = useRef(0);
+  const reducedMotionRef = useRef(false);
+  const steps = Math.max(CATEGORIES.length - 1, 1);
+  const currentCategory = CATEGORIES[active];
+
+  const commitCategory = useCallback((next: number) => {
+    if (next === indexRef.current) return;
+    indexRef.current = next;
+    setActive(next);
+  }, []);
+
+  const goTo = useCallback((target: number) => {
+    const next = ((target % CATEGORIES.length) + CATEGORIES.length) % CATEGORIES.length;
+    commitCategory(next);
+
+    const trigger = triggerRef.current;
+    if (trigger) {
+      const progress = next / steps;
+      trigger.scroll(trigger.start + (trigger.end - trigger.start) * progress);
+    }
+  }, [commitCategory, steps]);
+
+  const step = useCallback((direction: Direction) => {
+    goTo(indexRef.current + direction);
+  }, [goTo]);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => { reducedMotionRef.current = preference.matches; };
+    updatePreference();
+    preference.addEventListener("change", updatePreference);
+    return () => preference.removeEventListener("change", updatePreference);
+  }, []);
+
+  useLayoutEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const snap = reducedMotionRef.current
+      ? null
+      : {
+          snapTo: 1 / steps,
+          duration: { min: 0.24, max: 0.56 },
+          delay: 0.06,
+          ease: "power2.inOut",
+        };
+    const trigger = ScrollTrigger.create({
+      trigger: track,
+      start: "top top",
+      end: "bottom bottom",
+      ...(snap ? { snap } : {}),
+      onUpdate: (self) => {
+        const next = Math.min(CATEGORIES.length - 1, Math.round(self.progress * steps));
+        const previous = indexRef.current;
+        if (next !== previous) commitCategory(next);
+      },
+    });
+
+    triggerRef.current = trigger;
+    return () => {
+      trigger.kill();
+      triggerRef.current = null;
+    };
+  }, [commitCategory, steps]);
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      step(-1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      step(1);
+    }
+  };
+
+  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    swipeStart.current = { x: event.clientX, y: event.clientY };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
+    const start = swipeStart.current;
+    swipeStart.current = null;
+    if (!start) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+      step(dx < 0 ? 1 : -1);
+    }
+  };
 
   return (
-    <section className="category-showcase" aria-label="Portfolio categories">
-      <header className="cf-heading">
-        <div>
-          <h2 className="cf-title">A life, in four frames.</h2>
-        </div>
-        <p className="cf-location">UGC · everyday, considered</p>
-      </header>
-
-      <div
-        className="cf-stage"
-        role="region"
-        aria-label="Portfolio categories carousel"
+    <div
+      className="cf-scroll-track"
+      ref={trackRef}
+      style={{ height: `calc(100svh * ${1 + steps * SCROLL_PER_STEP})` }}
+    >
+      <section
+        className="category-showcase"
+        aria-label="Portfolio categories"
         aria-roledescription="carousel"
         tabIndex={0}
         data-testid="region-category-coverflow"
-        onKeyDown={(event) => {
-          if (event.key === "ArrowLeft") {
-            event.preventDefault();
-            step(-1);
-          } else if (event.key === "ArrowRight") {
-            event.preventDefault();
-            step(1);
-          }
-        }}
-        onPointerDown={(event) => {
-          dragStart.current = event.clientX;
-          suppressClick.current = false;
-          event.currentTarget.setPointerCapture(event.pointerId);
-        }}
-        onPointerUp={(event) => {
-          if (dragStart.current !== null && Math.abs(event.clientX - dragStart.current) > 35) {
-            step(event.clientX < dragStart.current ? 1 : -1);
-            suppressClick.current = true;
-          }
-          dragStart.current = null;
-        }}
-        onPointerCancel={() => { dragStart.current = null; }}
+        style={{ "--cf-accent": CATEGORY_ACCENTS[currentCategory.id] } as CSSProperties}
+        onKeyDown={handleKeyDown}
       >
-        {CATEGORIES.map((category, index) => {
-          let offset = index - active;
-          if (offset > CATEGORIES.length / 2) offset -= CATEGORIES.length;
-          if (offset < -CATEGORIES.length / 2) offset += CATEGORIES.length;
-          const distance = Math.abs(offset);
-          const hidden = distance > 1;
-
-          return (
-            <button
-              className="cf-card"
-              key={category.id}
-              type="button"
-              data-category={category.id}
-              data-testid={`button-category-${category.id}`}
-              aria-label={`Select ${category.name} category`}
-              aria-current={index === active ? "true" : undefined}
-              tabIndex={hidden ? -1 : 0}
-              onClick={() => {
-                if (suppressClick.current) {
-                  suppressClick.current = false;
-                  return;
-                }
-                select(index);
-              }}
-              style={{
-                transform: `translate(-50%, -50%) translateX(calc(${offset} * var(--cf-pitch))) translateZ(${-distance * 110}px) rotateY(${-offset * 44}deg)`,
-                opacity: hidden ? 0 : index === active ? 1 : 0.9,
-                zIndex: 10 - distance,
-                pointerEvents: hidden ? "none" : "auto",
-              }}
-            >
-              <img src={category.photo} alt={category.photoAlt} draggable={false} />
-              <span className="cf-flag">{category.name}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      <footer className="cf-bottom">
-        <p className="cf-caption" aria-live="polite">{CATEGORIES[active].blurb}</p>
-        <nav className="cf-pagination" aria-label="Choose a category">
-          {CATEGORIES.map((category, index) => (
-            <button
-              className="cf-dot"
-              key={category.id}
-              type="button"
-              data-testid={`button-category-page-${category.id}`}
-              aria-label={`Go to ${category.name}`}
-              aria-current={index === active}
-              onClick={() => select(index)}
-            >
-              <span aria-hidden="true" />
-            </button>
-          ))}
-        </nav>
-        <div className="cf-controls">
-          <button className="cf-arrow" type="button" aria-label="Previous category" data-testid="button-category-previous" onClick={() => step(-1)}>‹</button>
-          <button className="cf-arrow" type="button" aria-label="Next category" data-testid="button-category-next" onClick={() => step(1)}>›</button>
+        <div className="cf-ambient" key={currentCategory.id} aria-hidden="true">
+          <span className="cf-ambient-orb cf-ambient-orb--upper" />
+          <span className="cf-ambient-orb cf-ambient-orb--lower" />
+          <span className="cf-ambient-orbit" />
+          <span className="cf-ambient-grain" />
         </div>
-      </footer>
-    </section>
+
+        <header className="cf-heading">
+          <h2 className="cf-title">A life, in four frames.</h2>
+          <p className="cf-location">UGC · everyday, considered</p>
+        </header>
+
+        <div
+          className="cf-stage"
+          role="region"
+          aria-label="Portfolio category cards"
+          aria-roledescription="carousel"
+          tabIndex={0}
+          data-testid="region-category-coverflow"
+          onPointerDown={handlePointerDown}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={() => { swipeStart.current = null; }}
+        >
+          <aside className="cf-copy-card" key={currentCategory.id} aria-live="polite">
+            <h3 className="cf-copy-title">{currentCategory.name}</h3>
+            <p className="cf-copy-description">{currentCategory.blurb}</p>
+          </aside>
+
+          {CATEGORIES.map((category, index) => {
+            let offset = index - active;
+            if (offset > CATEGORIES.length / 2) offset -= CATEGORIES.length;
+            if (offset < -CATEGORIES.length / 2) offset += CATEGORIES.length;
+            const distance = Math.abs(offset);
+            const hidden = distance > 1;
+            const scale = index === active ? 1 : 0.84;
+
+            return (
+              <button
+                className="cf-card"
+                key={category.id}
+                type="button"
+                data-category={category.id}
+                data-testid={`button-category-${category.id}`}
+                aria-label={`Select ${category.name} category`}
+                aria-current={index === active ? "true" : undefined}
+                aria-hidden={hidden}
+                tabIndex={hidden ? -1 : 0}
+                onClick={() => goTo(index)}
+                style={{
+                  "--card-accent": CATEGORY_ACCENTS[category.id],
+                  transform: `translate(-50%, -50%) translateX(calc(${offset} * var(--cf-pitch))) translateY(${distance * 12}px) translateZ(${-distance * 90}px) rotateY(${-offset * 12}deg) rotateZ(${offset * 5}deg) scale(${scale})`,
+                  opacity: hidden ? 0 : index === active ? 1 : 0.76,
+                  zIndex: 10 - distance,
+                  pointerEvents: hidden ? "none" : "auto",
+                  filter: index === active ? "none" : "saturate(.78) brightness(.84)",
+                } as CSSProperties}
+              >
+                <span className="cf-card-image">
+                  <img src={category.photo} alt={category.photoAlt} draggable={false} />
+                </span>
+                <span className="cf-card-label">{category.name}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <footer className="cf-bottom">
+          <div className="cf-selection" aria-live="polite">
+            <p className="cf-caption">{currentCategory.blurb}</p>
+            <a className="cf-explore" href={`#work-${currentCategory.id}`} aria-label={`Explore ${currentCategory.name} work`}>
+              Explore the work <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <nav className="cf-pagination" role="tablist" aria-label="Choose a category">
+            {CATEGORIES.map((category, index) => (
+              <button
+                className="cf-page-dot"
+                key={category.id}
+                type="button"
+                role="tab"
+                aria-label={`Show ${category.name}`}
+                aria-selected={index === active}
+                aria-current={index === active ? "true" : undefined}
+                onClick={() => goTo(index)}
+              >
+                <span aria-hidden="true" />
+              </button>
+            ))}
+          </nav>
+
+          <div className="cf-controls">
+            <button
+              className="cf-arrow"
+              type="button"
+              aria-label="Previous category"
+              data-testid="button-category-previous"
+              onClick={() => step(-1)}
+            >
+              <span aria-hidden="true">←</span>
+            </button>
+            <button
+              className="cf-arrow"
+              type="button"
+              aria-label="Next category"
+              data-testid="button-category-next"
+              onClick={() => step(1)}
+            >
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </footer>
+      </section>
+    </div>
   );
 }
