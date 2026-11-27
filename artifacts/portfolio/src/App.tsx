@@ -47,7 +47,6 @@ export default function App() {
           </div>
         </section>
 
-        <ProfileCard />
         <CategoryCoverflow />
 
         <section className="about" id="about">
@@ -60,6 +59,7 @@ export default function App() {
               <p className="about-note">Style and smarter everyday living, from beauty and fashion to the tech that earns its place.</p>
             </div>
           </div>
+          <ProfileCard />
         </section>
 
         <section className="work" id="work">
