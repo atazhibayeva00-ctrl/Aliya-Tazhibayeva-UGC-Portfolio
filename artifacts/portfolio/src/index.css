@@ -14,8 +14,6 @@ a{color:inherit}
 h1{font:400 clamp(2.4rem,5.6vw,4.6rem)/1.02 var(--serif);letter-spacing:-.01em;margin:0 0 22px}
 h1 em{color:var(--rose)}
 .lede{font-size:1.1rem;max-width:34em;margin:0 0 24px;opacity:.85}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
-.tags span{border:1px solid var(--ink);border-radius:99px;padding:5px 14px;font:500 .68rem var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-block;padding:14px 26px;border:1px solid var(--ink);border-radius:99px;text-decoration:none;font:500 .72rem var(--mono);letter-spacing:.16em;text-transform:uppercase;transition:.25s}
 .btn:hover{background:var(--ink);color:var(--paper)}
@@ -174,8 +172,7 @@ h1 em{color:var(--rose)}
 
 /* Larger supporting type; display titles keep their existing scale. */
 .nav nav,.eyebrow{font-size:.8rem}
-.lede{font-size:1.22rem}
-.tags span{font-size:.76rem}
+.hero .lede{max-width:42em;font-family:"Cormorant Garamond",var(--serif);font-size:clamp(1.85rem,3.2vw,2.4rem);font-style:italic;font-weight:400;line-height:1.25;letter-spacing:.005em;opacity:.95}
 .btn{font-size:.8rem}
 .about-grid .about-lead{font:italic 500 clamp(2.6rem,4.5vw,3.6rem)/1.05 var(--serif);letter-spacing:-.045em;margin:0 0 24px}
 .about-grid p{font-size:1.22rem}
@@ -217,15 +214,6 @@ h1 em{color:var(--rose)}
   .profile-count{font-size:2.4rem}
 }
 
-.tags{align-items:center;gap:10px}
-.tags span{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-color:color-mix(in srgb,var(--tag-accent) 48%,transparent);background:color-mix(in srgb,var(--tag-accent) 12%,#fffaf6);box-shadow:0 2px 8px rgba(36,29,31,.045);letter-spacing:.08em}
-.tags span::before{width:6px;height:6px;border-radius:50%;background:var(--tag-accent);content:"";flex:0 0 auto}
-.tag-beauty{--tag-accent:var(--rose)}
-.tag-fashion{--tag-accent:var(--gold)}
-.tag-lifestyle{--tag-accent:#718c7b}
-.tag-tech{--tag-accent:#77879b}
-@media(max-width:680px){.tags{gap:8px}.tags span{padding:6px 12px}}
-
 .profile-story.profile-story-single{grid-template-columns:minmax(280px,.8fr) minmax(0,1fr);align-items:center}
 .profile-story-single .profile-sticky{position:relative;top:auto}
 .profile-story-single .profile-chapter-heading strong{font:500 1.3rem/1.1 var(--serif)}
@@ -238,8 +226,7 @@ h1 em{color:var(--rose)}
 .category-showcase::before{display:none}
 .cf-heading,.cf-stage,.cf-bottom{position:relative;z-index:1}
 .cf-heading{display:flex;align-items:end;justify-content:space-between;gap:20px}
-.cf-kicker{margin:0 0 4px;color:var(--rose);font:500 .56rem/1.2 var(--mono);letter-spacing:.18em;text-transform:uppercase}
-.cf-title{margin:0;font:500 clamp(1.7rem,3vw,2rem)/1 var(--serif);letter-spacing:-.045em}
+.cf-title{margin:0;font:italic 500 clamp(2.25rem,4.2vw,3.1rem)/1.05 "Cormorant Garamond",var(--serif);letter-spacing:-.025em}
 .cf-location{margin:0 0 2px;color:#776b69;font:.62rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .cf-stage{position:relative;height:clamp(285px,32vw,340px);margin:1px -12px 0;overflow:hidden;perspective:clamp(460px,61vw,780px);touch-action:pan-y;outline:none;--cf-pitch:clamp(155px,23vw,273px)}
 .cf-stage:focus-visible{outline:1px solid var(--rose);outline-offset:4px}

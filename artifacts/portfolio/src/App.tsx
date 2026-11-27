@@ -32,14 +32,6 @@ export default function App() {
             <p className="eyebrow">UGC creator · {CREATOR.city}</p>
             <h1>Real products. Real routines. <em>Content people actually trust.</em></h1>
             <p className="lede">{CREATOR.name} makes honest, scroll-stopping videos for beauty, fashion, lifestyle, and tech brands.</p>
-            <div className="tags">
-              {[
-                { label: "Beauty", tone: "tag-beauty" },
-                { label: "Fashion", tone: "tag-fashion" },
-                { label: "Lifestyle", tone: "tag-lifestyle" },
-                { label: "Tech & Software", tone: "tag-tech" },
-              ].map((tag) => <span className={tag.tone} key={tag.label}>{tag.label}</span>)}
-            </div>
             <div className="cta">
               <a className="btn btn-solid" href="#contact">Work with me</a>
               <a className="btn" href="#work">Watch my work</a>

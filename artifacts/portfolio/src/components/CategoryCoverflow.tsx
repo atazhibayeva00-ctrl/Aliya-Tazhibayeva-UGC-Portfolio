@@ -12,7 +12,6 @@ export default function CategoryCoverflow() {
     <section className="category-showcase" aria-label="Portfolio categories">
       <header className="cf-heading">
         <div>
-          <p className="cf-kicker">Aliya Tazhibayeva · San Francisco</p>
           <h2 className="cf-title">A life, in four frames.</h2>
         </div>
         <p className="cf-location">UGC · everyday, considered</p>
