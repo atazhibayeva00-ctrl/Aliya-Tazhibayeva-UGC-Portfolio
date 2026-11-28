@@ -11,12 +11,19 @@ const SCROLL_PER_STEP = 0.46;
 
 // The "sauce" swoosh: a thick stroke along a big circle whose centre sits above
 // the stage, tapering at both ends. Angles in degrees (0 = right, 90 = down).
-const SWOOSH = { cx: 560, cy: -420, r: 640, w: 128 };
-const SWOOSH_REST: [number, number][] = [[50, 98], [46, 124], [60, 126], [40, 100]];
-const SWOOSH_SWEEP: [number, number] = [38, 146];
+type Swoosh = { a0: number; a1: number; w: number; rot: number };
+const SWOOSH_CENTRE = { cx: 560, cy: -420, r: 640 };
+// Each category rests in its own spot, thickness and tilt.
+const SWOOSH_REST: Swoosh[] = [
+  { a0: 50, a1: 98, w: 128, rot: 0 },
+  { a0: 46, a1: 124, w: 108, rot: -7 },
+  { a0: 60, a1: 126, w: 142, rot: 6 },
+  { a0: 40, a1: 100, w: 118, rot: -3 },
+];
+const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
-function swooshPath(a0: number, a1: number, steps = 48): string {
-  const { cx, cy, r, w } = SWOOSH;
+function swooshPath({ a0, a1, w }: Swoosh, steps = 48): string {
+  const { cx, cy, r } = SWOOSH_CENTRE;
   const outer: string[] = [];
   const inner: string[] = [];
   for (let i = 0; i <= steps; i++) {
@@ -45,7 +52,7 @@ export default function CategoryCoverflow() {
   const indexRef = useRef(0);
   const reducedMotionRef = useRef(false);
   const swooshRef = useRef<SVGPathElement | null>(null);
-  const swooshAngles = useRef({ a0: 0, a1: 0 });
+  const swooshState = useRef<Swoosh>({ a0: 0, a1: 0, w: 0, rot: 0 });
   const swooshShown = useRef(-1);
   const swooshTl = useRef<gsap.core.Timeline | null>(null);
   const steps = Math.max(CATEGORIES.length - 1, 1);
@@ -111,24 +118,50 @@ export default function CategoryCoverflow() {
     };
   }, [commitCategory, steps]);
 
-  // The swoosh stretches along its curve, then settles in the next category's spot and colour.
+  // The swoosh stretches along its curve on a different path each time, then
+  // settles in the next category's spot, shape and colour.
   useLayoutEffect(() => {
     const path = swooshRef.current;
     if (!path) return;
     const rest = SWOOSH_REST[active % SWOOSH_REST.length];
     const tint = CATEGORY_ACCENTS[CATEGORIES[active].id];
-    const angles = swooshAngles.current;
-    const draw = () => path.setAttribute("d", swooshPath(angles.a0, angles.a1));
+    const cur = swooshState.current;
+    const draw = () => {
+      path.setAttribute("d", swooshPath(cur));
+      path.setAttribute("transform", `rotate(${cur.rot.toFixed(2)} 480 260)`);
+    };
     swooshTl.current?.kill();
-    if (swooshShown.current === -1 || reducedMotionRef.current) {
-      angles.a0 = rest[0];
-      angles.a1 = rest[1];
+
+    if (swooshShown.current === -1) {
+      Object.assign(cur, rest);
+      draw();
+      gsap.set(path, { fill: tint });
+      if (!reducedMotionRef.current) {
+        // First appearance: start as a thin sliver somewhere random and grow in
+        // when the section scrolls into view.
+        const startAt = rand(rest.a0 - 10, rest.a1 - 4);
+        Object.assign(cur, { a0: startAt, a1: startAt + 4, w: rand(20, 50), rot: rest.rot + rand(-12, 12) });
+        draw();
+        const tl = gsap.timeline({ paused: true })
+          .to(cur, { ...rest, duration: 1.4, ease: "power3.out", onUpdate: draw });
+        swooshTl.current = tl;
+        ScrollTrigger.create({ trigger: path, start: "top 85%", once: true, onEnter: () => tl.play() });
+      }
+    } else if (reducedMotionRef.current) {
+      Object.assign(cur, rest);
       draw();
       gsap.set(path, { fill: tint });
     } else {
+      const sweep: Swoosh = {
+        a0: Math.min(cur.a0, rest.a0) - rand(2, 18),
+        a1: Math.max(cur.a1, rest.a1) + rand(6, 32),
+        w: rand(84, 156),
+        rot: (cur.rot + rest.rot) / 2 + rand(-8, 8),
+      };
+      const out = rand(0.45, 0.7);
       swooshTl.current = gsap.timeline()
-        .to(angles, { a0: SWOOSH_SWEEP[0], a1: SWOOSH_SWEEP[1], duration: 0.6, ease: "power2.inOut", onUpdate: draw }, 0)
-        .to(angles, { a0: rest[0], a1: rest[1], duration: 0.85, ease: "power3.out", onUpdate: draw }, 0.6)
+        .to(cur, { ...sweep, duration: out, ease: "power2.inOut", onUpdate: draw }, 0)
+        .to(cur, { ...rest, duration: rand(0.75, 1), ease: "power3.out", onUpdate: draw }, out)
         .to(path, { fill: tint, duration: 1.1, ease: "power1.inOut" }, 0.1);
     }
     swooshShown.current = active;
