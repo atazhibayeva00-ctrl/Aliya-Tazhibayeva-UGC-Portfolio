@@ -13,6 +13,17 @@ localPort = 21113
 [services.development]
 run = "pnpm --filter @workspace/portfolio run dev"
 
+[services.production]
+serve = "static"
+publicDir = "artifacts/portfolio/dist"
+
+[services.production.build]
+args = ["pnpm", "--filter", "@workspace/portfolio", "run", "build"]
+
+[services.production.build.env]
+NODE_ENV = "production"
+BASE_PATH = "/"
+
 [services.env]
 PORT = "21113"
 BASE_PATH = "/"
