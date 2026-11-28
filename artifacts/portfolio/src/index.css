@@ -143,7 +143,7 @@ h1 em{color:var(--rose)}
 .profile-step-number{font:.6rem var(--mono);letter-spacing:.16em;color:#705326}
 .profile-step h3{font:400 2rem var(--serif);margin:4px 0}
 .profile-step p{max-width:28em;margin:0;font-size:.95rem}
-.about{padding:36px 0}
+.about{padding:12px 0 36px}
 .cat{margin-bottom:32px}
 .clips{grid-template-columns:repeat(2,minmax(0,320px));justify-content:center}
 @media(max-width:680px){
@@ -217,10 +217,10 @@ h1 em{color:var(--rose)}
 .profile-story-single .profile-step.current{background:#fbf6f380}
 
 .cf-scroll-track{position:relative;width:100%;overflow:visible}
-.category-showcase{--cf-accent:var(--rose);position:sticky;top:0;z-index:2;display:flex;height:100svh;min-height:540px;flex-direction:column;justify-content:center;gap:clamp(8px,2vh,20px);overflow:visible;margin:0;padding:clamp(20px,3vw,38px) 0 18px;background:transparent;isolation:isolate}
+.category-showcase{--cf-accent:var(--rose);position:sticky;top:var(--cf-top,0px);z-index:2;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,2vh,20px);overflow:visible;margin:0;padding:clamp(20px,3vw,38px) 0 18px;background:transparent;isolation:isolate}
 .category-showcase:focus-visible{outline:2px solid var(--rose);outline-offset:-4px}
 .cf-heading,.cf-stage,.cf-bottom{position:relative;z-index:1}
-.cf-ambient{position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;z-index:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 35%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 35%,#000 70%,transparent)}
+.cf-ambient{position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;z-index:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
 .cf-ambient>span{position:absolute;display:block;pointer-events:none}
 .cf-ambient-wash{inset:0;background:radial-gradient(ellipse 70% 60% at 50% 45%,color-mix(in srgb,var(--cf-accent) 14%,transparent),transparent 70%);transition:background 700ms ease}
 .cf-ambient-noise{inset:0;opacity:.08;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px 200px}
@@ -318,7 +318,7 @@ h1 em{color:var(--rose)}
   .profile-story-single .profile-count{font-size:2.2rem}
 }
 @media(max-width:760px){
-  .category-showcase{display:grid;grid-template-rows:auto auto auto;align-content:center;gap:clamp(14px,3svh,28px);min-height:0;padding:18px 0 14px}
+  .category-showcase{display:grid;grid-template-rows:auto auto auto;align-content:center;gap:clamp(14px,3svh,28px);min-height:0;padding:28px 0 24px}
   .cf-heading{align-items:start}
   .cf-title{font-size:clamp(2.4rem,10vw,3.4rem)}
   .cf-location{display:none}
@@ -341,9 +341,20 @@ h1 em{color:var(--rose)}
   .cf-stage{--cf-card-w:min(clamp(195px,25vw,320px),calc(50vh * 1.12))}
 }
 @media(max-height:560px){
-  .category-showcase{min-height:100svh;padding-block:10px}
+  .category-showcase{padding-block:10px}
   .cf-title{font-size:clamp(2rem,5vw,3rem)}
   .cf-stage{--cf-card-w:min(clamp(165px,23vw,250px),calc(46svh * 1.1))}
 }
 @media(prefers-reduced-motion:reduce){.cf-ambient>span,.cf-copy-card,.cf-copy-card *,.cf-card[aria-current=true]::after{animation:none}.cf-card,.cf-page-dot span,.cf-arrow{transition:none}}
 .cat{scroll-margin-top:28px}
+
+/* About: on two-column screens the text spreads to fill its column, from the
+   top of the heading to the bottom of the photo */
+@media(min-width:821px){
+  .about-grid{align-items:stretch}
+  .about-copy{display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:6px 0 12px}
+  .about-copy p{max-width:none;margin:0}
+  .about-grid .about-copy .about-feature-copy{font-size:clamp(1.45rem,2.05vw,1.9rem);line-height:1.5}
+  .about-grid .about-copy p:not([class]){font-size:clamp(1.2rem,1.55vw,1.4rem);line-height:1.6}
+  .about-grid .about-copy .about-note{font-size:clamp(1.4rem,1.9vw,1.7rem)!important;line-height:1.4}
+}

@@ -49,7 +49,7 @@ export default function App() {
               <p className="about-lead">Hi, I'm Aliya.</p>
               <ProfileCard />
             </div>
-            <div>
+            <div className="about-copy">
               <p className="about-feature-copy">I create short, honest videos that show how products fit into real life: the skincare I actually reach for, the outfit that works on a busy day, and the apps that quietly make everything easier.</p>
               <p>I'm based in {CREATOR.city} and I care about clear demos, natural delivery, and content that gives viewers a reason to try the product.</p>
               <p className="about-note">Style and smarter everyday living, from beauty and fashion to the tech that earns its place.</p>

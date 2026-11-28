@@ -47,6 +47,7 @@ const CATEGORY_ACCENTS: Record<Category["id"], string> = {
 export default function CategoryCoverflow() {
   const [active, setActive] = useState(0);
   const trackRef = useRef<HTMLDivElement | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
   const triggerRef = useRef<ScrollTrigger | null>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const indexRef = useRef(0);
@@ -87,9 +88,25 @@ export default function CategoryCoverflow() {
     return () => preference.removeEventListener("change", updatePreference);
   }, []);
 
+  // The section is only as tall as its content and stays centred on screen
+  // while it is pinned, so there is no empty space above or below it.
+  const pinRef = useRef({ top: 0, height: 0 });
+
   useLayoutEffect(() => {
     const track = trackRef.current;
-    if (!track) return;
+    const section = sectionRef.current;
+    if (!track || !section) return;
+
+    const measure = () => {
+      const height = section.offsetHeight;
+      const top = Math.max(0, (window.innerHeight - height) / 2);
+      const changed = Math.abs(height - pinRef.current.height) > 1 || Math.abs(top - pinRef.current.top) > 1;
+      pinRef.current = { top, height };
+      track.style.setProperty("--cf-h", `${height}px`);
+      track.style.setProperty("--cf-top", `${top}px`);
+      return changed;
+    };
+    measure();
 
     const snap = reducedMotionRef.current
       ? null
@@ -101,8 +118,9 @@ export default function CategoryCoverflow() {
         };
     const trigger = ScrollTrigger.create({
       trigger: track,
-      start: "top top",
-      end: "bottom bottom",
+      start: () => `top ${pinRef.current.top}px`,
+      end: () => `bottom ${pinRef.current.top + pinRef.current.height}px`,
+      invalidateOnRefresh: true,
       ...(snap ? { snap } : {}),
       onUpdate: (self) => {
         const next = Math.min(CATEGORIES.length - 1, Math.round(self.progress * steps));
@@ -111,8 +129,15 @@ export default function CategoryCoverflow() {
       },
     });
 
+    const onResize = () => { if (measure()) ScrollTrigger.refresh(); };
+    const observer = new ResizeObserver(onResize);
+    observer.observe(section);
+    window.addEventListener("resize", onResize);
+
     triggerRef.current = trigger;
     return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", onResize);
       trigger.kill();
       triggerRef.current = null;
     };
@@ -214,10 +239,11 @@ export default function CategoryCoverflow() {
     <div
       className="cf-scroll-track"
       ref={trackRef}
-      style={{ height: `calc(100svh * ${1 + steps * SCROLL_PER_STEP})` }}
+      style={{ height: `calc(var(--cf-h, 100svh) + 100svh * ${steps * SCROLL_PER_STEP})` }}
     >
       <section
         className="category-showcase"
+        ref={sectionRef}
         aria-label="Portfolio categories"
         aria-roledescription="carousel"
         tabIndex={0}
