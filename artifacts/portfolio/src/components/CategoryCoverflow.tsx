@@ -8,6 +8,28 @@ gsap.registerPlugin(ScrollTrigger);
 type Direction = -1 | 1;
 
 const SCROLL_PER_STEP = 0.46;
+
+// The "sauce" swoosh: a thick stroke along a big circle whose centre sits above
+// the stage, tapering at both ends. Angles in degrees (0 = right, 90 = down).
+const SWOOSH = { cx: 560, cy: -420, r: 640, w: 128 };
+const SWOOSH_REST: [number, number][] = [[50, 98], [46, 124], [60, 126], [40, 100]];
+const SWOOSH_SWEEP: [number, number] = [38, 146];
+
+function swooshPath(a0: number, a1: number, steps = 48): string {
+  const { cx, cy, r, w } = SWOOSH;
+  const outer: string[] = [];
+  const inner: string[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const a = ((a0 + (a1 - a0) * t) * Math.PI) / 180;
+    const h = (w / 2) * Math.pow(Math.sin(Math.PI * t), 0.45);
+    const c = Math.cos(a);
+    const sn = Math.sin(a);
+    outer.push(`${(cx + c * (r + h)).toFixed(1)} ${(cy + sn * (r + h)).toFixed(1)}`);
+    inner.push(`${(cx + c * (r - h)).toFixed(1)} ${(cy + sn * (r - h)).toFixed(1)}`);
+  }
+  return `M${outer.join("L")}L${inner.reverse().join("L")}Z`;
+}
 const CATEGORY_ACCENTS: Record<Category["id"], string> = {
   beauty: "#a95466",
   fashion: "#967216",
@@ -22,6 +44,10 @@ export default function CategoryCoverflow() {
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const indexRef = useRef(0);
   const reducedMotionRef = useRef(false);
+  const swooshRef = useRef<SVGPathElement | null>(null);
+  const swooshAngles = useRef({ a0: 0, a1: 0 });
+  const swooshShown = useRef(-1);
+  const swooshTl = useRef<gsap.core.Timeline | null>(null);
   const steps = Math.max(CATEGORIES.length - 1, 1);
   const currentCategory = CATEGORIES[active];
 
@@ -85,6 +111,31 @@ export default function CategoryCoverflow() {
     };
   }, [commitCategory, steps]);
 
+  // The swoosh stretches along its curve, then settles in the next category's spot and colour.
+  useLayoutEffect(() => {
+    const path = swooshRef.current;
+    if (!path) return;
+    const rest = SWOOSH_REST[active % SWOOSH_REST.length];
+    const tint = CATEGORY_ACCENTS[CATEGORIES[active].id];
+    const angles = swooshAngles.current;
+    const draw = () => path.setAttribute("d", swooshPath(angles.a0, angles.a1));
+    swooshTl.current?.kill();
+    if (swooshShown.current === -1 || reducedMotionRef.current) {
+      angles.a0 = rest[0];
+      angles.a1 = rest[1];
+      draw();
+      gsap.set(path, { fill: tint });
+    } else {
+      swooshTl.current = gsap.timeline()
+        .to(angles, { a0: SWOOSH_SWEEP[0], a1: SWOOSH_SWEEP[1], duration: 0.6, ease: "power2.inOut", onUpdate: draw }, 0)
+        .to(angles, { a0: rest[0], a1: rest[1], duration: 0.85, ease: "power3.out", onUpdate: draw }, 0.6)
+        .to(path, { fill: tint, duration: 1.1, ease: "power1.inOut" }, 0.1);
+    }
+    swooshShown.current = active;
+  }, [active]);
+
+  useEffect(() => () => { swooshTl.current?.kill(); }, []);
+
   const handleCardTilt = (event: MouseEvent<HTMLElement>) => {
     if (reducedMotionRef.current) return;
     const card = event.currentTarget;
@@ -111,8 +162,8 @@ export default function CategoryCoverflow() {
   };
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    // No pointer capture: it would swallow clicks on the cards and the Explore button.
     swipeStart.current = { x: event.clientX, y: event.clientY };
-    event.currentTarget.setPointerCapture(event.pointerId);
   };
 
   const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
@@ -167,6 +218,10 @@ export default function CategoryCoverflow() {
           onPointerUp={handlePointerUp}
           onPointerCancel={() => { swipeStart.current = null; }}
         >
+          <svg className="cf-swoosh" viewBox="0 0 960 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path ref={swooshRef} className="cf-swoosh-fill" />
+          </svg>
+
           <aside
             className="cf-copy-card"
             key={currentCategory.id}

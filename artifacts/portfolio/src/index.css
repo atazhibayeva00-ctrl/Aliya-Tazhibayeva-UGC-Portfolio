@@ -261,6 +261,8 @@ h1 em{color:var(--rose)}
 .category-showcase .cf-page-dot[aria-selected=true] span{box-shadow:0 0 10px color-mix(in srgb,var(--cf-accent) 60%,transparent)}
 .category-showcase .cf-arrow{background:rgba(255,255,255,.35);backdrop-filter:blur(8px)}
 @media(min-width:761px){.category-showcase .cf-explore{display:none}}
+.cf-swoosh{position:absolute;inset:0;z-index:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.cf-swoosh-fill{opacity:.3;filter:drop-shadow(0 18px 30px rgba(86,62,60,.12))}
 .cf-heading{display:flex;align-items:end;justify-content:space-between;gap:20px}
 .cf-title{margin:0;font:italic 500 clamp(2.5rem,4.8vw,4.15rem)/1 "Cormorant Garamond",var(--serif);letter-spacing:-.035em}
 .cf-location{margin:0 0 4px;color:#776b69;font:.66rem/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
@@ -322,6 +324,7 @@ h1 em{color:var(--rose)}
   .cf-location{display:none}
   .cf-stage{width:100vw;height:auto;min-height:300px;margin:0 calc(-1 * clamp(20px,4vw,48px));overflow:hidden;perspective:950px;--cf-pitch:clamp(154px,44vw,184px);--cf-center:50%}
   .cf-copy-card{display:none}
+  .cf-swoosh{inset:auto;top:calc(50% - 250px);left:-62%;width:210%;height:auto}
   .cf-card{width:clamp(164px,48vw,220px);aspect-ratio:1.08;padding:7px;border-radius:20px}
   .cf-card-image{inset:7px 7px 42px;border-radius:13px}
   .cf-card-label{right:4px;bottom:8px;left:8px;height:25px;font-size:.47rem;letter-spacing:.08em}
@@ -345,3 +348,4 @@ h1 em{color:var(--rose)}
   .cf-card{width:clamp(165px,23vw,250px)}
 }
 @media(prefers-reduced-motion:reduce){.cf-ambient>span,.cf-copy-card,.cf-copy-card *,.cf-card[aria-current=true]::after{animation:none}.cf-card,.cf-page-dot span,.cf-arrow{transition:none}}
+.cat{scroll-margin-top:28px}
