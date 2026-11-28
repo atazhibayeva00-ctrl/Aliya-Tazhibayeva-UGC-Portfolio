@@ -17,6 +17,7 @@ export default function App() {
   return (
     <>
       {intro ? <GildedLotusPreloader onDone={() => setIntro(false)} title={CREATOR.name} tagline="UGC creator · San Francisco" meta="Portfolio · MMXXVI" /> : null}
+      <div className="site">
       <div className="page">
         <header className="nav">
           <span className="nav-mark">{CREATOR.name}</span>
@@ -108,6 +109,7 @@ export default function App() {
           <span>© {new Date().getFullYear()} {CREATOR.name}</span>
           <span>{CREATOR.city}</span>
         </footer>
+      </div>
       </div>
     </>
   );

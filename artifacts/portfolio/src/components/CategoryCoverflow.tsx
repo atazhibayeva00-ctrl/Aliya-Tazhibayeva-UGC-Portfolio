@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type KeyboardEvent, type MouseEvent } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CATEGORIES, type Category } from "../content";
@@ -85,6 +85,21 @@ export default function CategoryCoverflow() {
     };
   }, [commitCategory, steps]);
 
+  const handleCardTilt = (event: MouseEvent<HTMLElement>) => {
+    if (reducedMotionRef.current) return;
+    const card = event.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    card.style.setProperty("--tilt-x", `${(-y * 20).toFixed(2)}deg`);
+    card.style.setProperty("--tilt-y", `${(x * 20).toFixed(2)}deg`);
+  };
+
+  const resetCardTilt = (event: MouseEvent<HTMLElement>) => {
+    event.currentTarget.style.setProperty("--tilt-x", "0deg");
+    event.currentTarget.style.setProperty("--tilt-y", "0deg");
+  };
+
   const handleKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key === "ArrowLeft") {
       event.preventDefault();
@@ -126,11 +141,14 @@ export default function CategoryCoverflow() {
         style={{ "--cf-accent": CATEGORY_ACCENTS[currentCategory.id] } as CSSProperties}
         onKeyDown={handleKeyDown}
       >
-        <div className="cf-ambient" key={currentCategory.id} aria-hidden="true">
-          <span className="cf-ambient-orb cf-ambient-orb--upper" />
-          <span className="cf-ambient-orb cf-ambient-orb--lower" />
-          <span className="cf-ambient-orbit" />
-          <span className="cf-ambient-grain" />
+        <div className="cf-ambient" aria-hidden="true">
+          <span className="cf-ambient-wash" />
+          <span className="cf-ambient-noise" />
+          <span className="cf-ambient-glow cf-ambient-glow--top" />
+          <span className="cf-ambient-glow cf-ambient-glow--top-pulse" />
+          <span className="cf-ambient-glow cf-ambient-glow--bottom" />
+          <span className="cf-ambient-spot cf-ambient-spot--left" />
+          <span className="cf-ambient-spot cf-ambient-spot--right" />
         </div>
 
         <header className="cf-heading">
@@ -149,9 +167,33 @@ export default function CategoryCoverflow() {
           onPointerUp={handlePointerUp}
           onPointerCancel={() => { swipeStart.current = null; }}
         >
-          <aside className="cf-copy-card" key={currentCategory.id} aria-live="polite">
-            <h3 className="cf-copy-title">{currentCategory.name}</h3>
-            <p className="cf-copy-description">{currentCategory.blurb}</p>
+          <aside
+            className="cf-copy-card"
+            key={currentCategory.id}
+            aria-live="polite"
+            onMouseMove={handleCardTilt}
+            onMouseLeave={resetCardTilt}
+          >
+            <span className="cf-copy-glow" aria-hidden="true" />
+            <span className="cf-copy-beams" aria-hidden="true">
+              <span className="cf-beam cf-beam--top" />
+              <span className="cf-beam cf-beam--right" />
+              <span className="cf-beam cf-beam--bottom" />
+              <span className="cf-beam cf-beam--left" />
+              <span className="cf-corner cf-corner--tl" />
+              <span className="cf-corner cf-corner--tr" />
+              <span className="cf-corner cf-corner--br" />
+              <span className="cf-corner cf-corner--bl" />
+            </span>
+            <span className="cf-copy-glass">
+              <span className="cf-copy-pattern" aria-hidden="true" />
+              <span className="cf-copy-mark" aria-hidden="true">{currentCategory.name.charAt(0)}</span>
+              <h3 className="cf-copy-title">{currentCategory.name}</h3>
+              <p className="cf-copy-description">{currentCategory.blurb}</p>
+              <a className="cf-copy-button" href={`#work-${currentCategory.id}`} aria-label={`Explore ${currentCategory.name} work`}>
+                Explore the work <span aria-hidden="true">→</span>
+              </a>
+            </span>
           </aside>
 
           {CATEGORIES.map((category, index) => {
