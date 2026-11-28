@@ -26,7 +26,7 @@ export const CATEGORIES: Category[] = [
   {
     id: "beauty",
     name: "Beauty",
-    blurb: "Texture, application, and the real result.",
+    blurb: "Skincare and makeup shown the way I actually use them.",
     photo: asset("photos/beauty-flag.webp"),
     photoAlt: "Aliya taking a close selfie outdoors on a tree-lined walkway",
     soonNote: "",
@@ -35,7 +35,7 @@ export const CATEGORIES: Category[] = [
       { id: "beauty-2", title: "Beauty device, tested", src: asset("videos/beauty-2.mp4"), poster: asset("videos/beauty-2.jpg"), label: "Concept video · Not sponsored" },
     ],
   },
-  { id: "fashion", name: "Fashion", blurb: "Outfits styled for real days.", photo: asset("photos/edit.jpg"), photoAlt: "Aliya in a red jacket on a city street", clips: [], soonNote: "Styling videos arriving soon" },
-  { id: "lifestyle", name: "Lifestyle", blurb: "Products in a day that looks lived in.", photo: asset("photos/outing.jpg"), photoAlt: "Aliya in a tunnel of lights", clips: [], soonNote: "Lifestyle videos arriving soon" },
-  { id: "tech", name: "Tech & Software", blurb: "Clear walkthroughs of tools that save time.", photo: asset("photos/setup.jpg"), photoAlt: "Aliya working on a laptop in a pink striped shirt", clips: [], soonNote: "Tech walkthroughs arriving soon" },
+  { id: "fashion", name: "Fashion", blurb: "How I'd actually wear it: on the street, not on a runway.", photo: asset("photos/edit.jpg"), photoAlt: "Aliya in a red jacket on a city street", clips: [], soonNote: "Styling videos arriving soon" },
+  { id: "lifestyle", name: "Lifestyle", blurb: "Products in the small moments that make up my day.", photo: asset("photos/outing.jpg"), photoAlt: "Aliya in a tunnel of lights", clips: [], soonNote: "Lifestyle videos arriving soon" },
+  { id: "tech", name: "Tech & Software", blurb: "Apps and gadgets explained simply, the way a friend would.", photo: asset("photos/setup.jpg"), photoAlt: "Aliya working on a laptop in a pink striped shirt", clips: [], soonNote: "Tech walkthroughs arriving soon" },
 ];
