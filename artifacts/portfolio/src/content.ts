@@ -32,7 +32,8 @@ export const CATEGORIES: Category[] = [
     soonNote: "",
     clips: [
       { id: "beauty-1", title: "Skincare, explained", src: asset("videos/beauty-1.mp4"), poster: asset("videos/beauty-1.jpg"), label: "Concept video · Not sponsored" },
-      { id: "beauty-2", title: "Beauty device, tested", src: asset("videos/beauty-2.mp4"), poster: asset("videos/beauty-2.jpg"), label: "Concept video · Not sponsored" },
+      { id: "beauty-2", title: "Ampoule, unboxed", src: asset("videos/beauty-2.mp4"), poster: asset("videos/beauty-2.jpg"), label: "Concept video · Not sponsored" },
+      { id: "beauty-3", title: "Beauty device, tested", src: asset("videos/beauty-3.mp4"), poster: asset("videos/beauty-3.jpg"), label: "Concept video · Not sponsored" },
     ],
   },
   { id: "fashion", name: "Fashion", blurb: "How I'd actually wear it: on the street, not on a runway.", photo: asset("photos/edit.jpg"), photoAlt: "Aliya in a red jacket on a city street", clips: [], soonNote: "Styling videos arriving soon" },
