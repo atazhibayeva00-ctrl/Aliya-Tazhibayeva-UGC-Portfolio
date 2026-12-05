@@ -83,7 +83,7 @@ export default function VideoCard({ clip }: { clip: Clip }) {
             }}
           >{muted ? "Sound off" : "Sound on"}</button>
         ) : null}
-        <div className="vc-label"><span>{clip.label}</span></div>
+        {clip.label ? <div className="vc-label"><span>{clip.label}</span></div> : null}
       </div>
       <p className="vc-title">{clip.title}</p>
       {blocked ? <p className="vc-note">Tap again to play</p> : null}

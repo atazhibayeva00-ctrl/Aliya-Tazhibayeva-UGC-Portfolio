@@ -12,7 +12,7 @@ A single-page portfolio for Aliya Tazhibayeva (San Francisco UGC creator, @its_a
 - `src/components/` – ProfileCard (tap to switch), VideoCard (hover/click playback)
 
 ## Product notes
-- Beauty has 3 videos (labelled "Concept video · Not sponsored"); Fashion, Lifestyle and Tech show coming-soon states.
+- Beauty has 3 videos (no on-video caption; add `label` to a clip to show one); Fashion, Lifestyle and Tech show coming-soon states.
 - To add a video: drop the MP4 and poster in `public/videos/` and add a clip to its category in `content.ts`.
 - To enable the email button: set `CREATOR.email` in `content.ts`. Until then the page says "Email coming soon" and the contact button opens Instagram.
 - No brand-partners section, no invented testimonials or results.

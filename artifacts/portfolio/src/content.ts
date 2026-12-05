@@ -11,7 +11,7 @@ export const CREATOR = {
   email: "" as string, // add a business email here when ready, e.g. "name@example.com"
 };
 
-export type Clip = { id: string; title: string; src: string; poster: string; label: string };
+export type Clip = { id: string; title: string; src: string; poster: string; label?: string };
 export type Category = {
   id: "beauty" | "fashion" | "lifestyle" | "tech";
   name: string;
@@ -31,9 +31,9 @@ export const CATEGORIES: Category[] = [
     photoAlt: "Aliya taking a close selfie outdoors on a tree-lined walkway",
     soonNote: "",
     clips: [
-      { id: "beauty-1", title: "Skincare, explained", src: asset("videos/beauty-1.mp4"), poster: asset("videos/beauty-1.jpg"), label: "Concept video · Not sponsored" },
-      { id: "beauty-2", title: "Ampoule, unboxed", src: asset("videos/beauty-2.mp4"), poster: asset("videos/beauty-2.jpg"), label: "Concept video · Not sponsored" },
-      { id: "beauty-3", title: "Beauty device, tested", src: asset("videos/beauty-3.mp4"), poster: asset("videos/beauty-3.jpg"), label: "Concept video · Not sponsored" },
+      { id: "beauty-1", title: "Skincare, explained", src: asset("videos/beauty-1.mp4"), poster: asset("videos/beauty-1.jpg") },
+      { id: "beauty-2", title: "Ampoule, unboxed", src: asset("videos/beauty-2.mp4"), poster: asset("videos/beauty-2.jpg") },
+      { id: "beauty-3", title: "Beauty device, tested", src: asset("videos/beauty-3.mp4"), poster: asset("videos/beauty-3.jpg") },
     ],
   },
   { id: "fashion", name: "Fashion", blurb: "How I'd actually wear it: on the street, not on a runway.", photo: asset("photos/edit.jpg"), photoAlt: "Aliya in a red jacket on a city street", clips: [], soonNote: "Styling videos arriving soon" },
