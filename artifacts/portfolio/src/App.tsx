@@ -51,7 +51,7 @@ export default function App() {
         <CategoryCoverflow />
 
         <section className="about" id="about">
-          <h2 className="section-title">About me</h2>
+          <h2 className="section-title section-title--work">About me</h2>
           <div className="about-grid">
             <div className="about-intro-column">
               <p className="about-lead">Hi, I'm Aliya.</p>
@@ -80,7 +80,7 @@ export default function App() {
         </section>
 
         <section className="contact" id="contact">
-          <h2 className="section-title">Contact</h2>
+          <h2 className="section-title section-title--work">Contact</h2>
           <div className="contact-grid">
             <div>
               <p className="contact-label">Email</p>
