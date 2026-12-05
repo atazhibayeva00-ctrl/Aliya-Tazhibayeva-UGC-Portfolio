@@ -23,7 +23,7 @@ export default function App() {
           <div className="hero-copy">
             <p className="eyebrow">UGC creator · {CREATOR.city}</p>
             <h1>Real products. Real routines. <em>Content people actually trust.</em></h1>
-            <p className="lede">{CREATOR.name} makes honest, scroll-stopping videos for beauty, fashion, lifestyle, and tech brands.</p>
+            <p className="lede">I make honest, scroll-stopping videos for beauty, fashion, lifestyle, and tech brands.</p>
             <div className="cta">
               <a className="btn btn-solid" href="#contact">Work with me</a>
               <a className="btn" href="#work">Watch my work</a>
