@@ -177,6 +177,9 @@ h1 em{color:var(--rose)}
 .cat-head p{font-size:1.18rem}
 .soon{font-size:.78rem}
 .vc-sound{font-size:.68rem}
+.vc-sound--off{white-space:nowrap;top:auto;bottom:14px;right:50%;transform:translateX(50%);padding:9px 16px;font-size:.72rem;background:rgba(20,14,12,.82);color:#fbf6f3;box-shadow:0 6px 18px rgba(0,0,0,.25);animation:vcPulse 1.8s ease-in-out infinite}
+@keyframes vcPulse{0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.25),0 0 0 0 rgba(251,246,243,.45)}50%{box-shadow:0 6px 18px rgba(0,0,0,.25),0 0 0 7px rgba(251,246,243,0)}}
+@media (prefers-reduced-motion:reduce){.vc-sound--off{animation:none}}
 .vc-label{font-size:.66rem}
 .vc-note{font-size:.8rem}
 .pitch-redesign .pitch-label{font-size:.74rem}
@@ -357,4 +360,4 @@ h1 em{color:var(--rose)}
   .about-grid .about-copy p:not([class]){font-size:clamp(1.2rem,1.55vw,1.4rem);line-height:1.6}
   .about-grid .about-copy .about-note{font-size:clamp(1.4rem,1.9vw,1.7rem)!important;line-height:1.4}
 }
-.section-title--work{font-size:clamp(1.35rem,2.2vw,1.75rem);letter-spacing:.2em}
+.section-title--work{font:italic 500 clamp(2.2rem,4.4vw,3.4rem)/1 "Playfair Display",Georgia,serif;letter-spacing:-.01em;text-transform:none;padding-bottom:16px}

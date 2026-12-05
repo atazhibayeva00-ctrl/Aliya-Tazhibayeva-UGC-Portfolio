@@ -21,12 +21,15 @@ export default function VideoCard({ clip }: { clip: Clip }) {
     setMuted(true);
     setMode("idle");
   };
+  // Stable handle so re-renders aren't mistaken for a different card.
+  const stopRef = useRef(stop); stopRef.current = stop;
+  const stableStop = useRef(() => stopRef.current()).current;
 
   const start = async (m: Mode) => {
     const v = ref.current;
     if (!v) return;
-    if (activeStop && activeStop !== stop) activeStop();
-    activeStop = stop;
+    if (activeStop && activeStop !== stableStop) activeStop();
+    activeStop = stableStop;
     // Start with sound. Browsers only allow sound after the visitor has clicked
     // or tapped on the page, so a hover preview before that falls back to muted.
     v.muted = false;
@@ -54,7 +57,7 @@ export default function VideoCard({ clip }: { clip: Clip }) {
     if (!el) return;
     const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting && modeRef.current !== "idle") stop(); }, { threshold: 0.2 });
     io.observe(el);
-    return () => { io.disconnect(); if (activeStop === stop) activeStop = null; };
+    return () => { io.disconnect(); if (activeStop === stableStop) activeStop = null; };
   }, []);
 
   const onEnter = (e: React.PointerEvent) => { if (e.pointerType === "mouse" && modeRef.current === "idle") start("preview"); };
@@ -73,7 +76,7 @@ export default function VideoCard({ clip }: { clip: Clip }) {
         </button>
         {mode !== "idle" ? (
           <button
-            className="vc-sound"
+            className={"vc-sound" + (muted ? " vc-sound--off" : "")}
             aria-label={muted ? "Turn sound on" : "Turn sound off"}
             onClick={(e) => {
               e.stopPropagation();
@@ -81,7 +84,7 @@ export default function VideoCard({ clip }: { clip: Clip }) {
               v.muted = !v.muted; setMuted(v.muted);
               if (mode === "preview") setMode("playing");
             }}
-          >{muted ? "Sound off" : "Sound on"}</button>
+          >{muted ? "🔇 Click for sound" : "🔊 Sound on"}</button>
         ) : null}
         {clip.label ? <div className="vc-label"><span>{clip.label}</span></div> : null}
       </div>
