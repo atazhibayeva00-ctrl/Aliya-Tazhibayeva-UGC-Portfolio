@@ -27,15 +27,25 @@ export default function VideoCard({ clip }: { clip: Clip }) {
     if (!v) return;
     if (activeStop && activeStop !== stop) activeStop();
     activeStop = stop;
-    v.muted = m === "preview" ? true : v.muted;
+    // Start with sound. Browsers only allow sound after the visitor has clicked
+    // or tapped on the page, so a hover preview before that falls back to muted.
+    v.muted = false;
     try {
       await v.play();
-      setBlocked(false);
-      setMode(m);
     } catch {
-      setBlocked(true);
-      setMode("idle");
+      v.muted = true;
+      try {
+        await v.play();
+      } catch {
+        setBlocked(true);
+        setMuted(true);
+        setMode("idle");
+        return;
+      }
     }
+    setBlocked(false);
+    setMuted(v.muted);
+    setMode(m);
   };
 
   // Pause when scrolled out of view
