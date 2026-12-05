@@ -9,7 +9,7 @@ A single-page portfolio for Aliya Tazhibayeva (San Francisco UGC creator, @its_a
 ## Where things live
 - `artifacts/portfolio/src/content.ts` – all personal content: email, social links, profile cards, video categories and clips
 - `artifacts/portfolio/public/videos/` – H.264 MP4s plus JPG posters; `public/photos/` – cropped card photos
-- `src/components/` – GildedLotusPreloader (skippable ~6s opening), ProfileCard (tap to switch), VideoCard (hover/click playback)
+- `src/components/` – ProfileCard (tap to switch), VideoCard (hover/click playback)
 
 ## Product notes
 - Beauty has 3 videos (labelled "Concept video · Not sponsored"); Fashion, Lifestyle and Tech show coming-soon states.

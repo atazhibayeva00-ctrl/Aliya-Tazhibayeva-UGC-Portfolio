@@ -1,22 +1,13 @@
-import { useEffect, useState } from "react";
-import GildedLotusPreloader from "./components/GildedLotusPreloader";
 import ProfileCard from "./components/ProfileCard";
 import CategoryCoverflow from "./components/CategoryCoverflow";
 import VideoCard from "./components/VideoCard";
 import { CATEGORIES, CREATOR } from "./content";
 
 export default function App() {
-  const [intro, setIntro] = useState(true);
-  useEffect(() => {
-    document.body.style.overflow = intro ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [intro]);
-
   const mail = CREATOR.email ? `mailto:${CREATOR.email}` : "";
 
   return (
     <>
-      {intro ? <GildedLotusPreloader onDone={() => setIntro(false)} title={CREATOR.name} tagline="UGC creator · San Francisco" meta="Portfolio · MMXXVI" /> : null}
       <div className="site">
       <div className="page">
         <header className="nav">
@@ -58,8 +49,7 @@ export default function App() {
         </section>
 
         <section className="work" id="work">
-          <h2 className="section-title">Work</h2>
-          <p className="work-intro">Hover over a video on desktop, or tap on your phone, to watch it play. Sample videos are self-initiated and not sponsored.</p>
+          <h2 className="section-title section-title--work">Work</h2>
           {CATEGORIES.map((cat) => (
             <div className="cat" id={`work-${cat.id}`} key={cat.id}>
               <div className="cat-head">
